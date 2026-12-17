@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf4f6">
+  <title>Номын өргөө</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Noto+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">Номын өргөө</a>
+    <button class="primary-btn" id="addBookTop">＋ Ном нэмэх</button>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <p class="eyebrow">ХУВИЙН НОМЫН САН · 2026 ОН</p>
+      <h1>Сэтгэлд үлдсэн<br>номуудын тань<br>нандин өргөө</h1>
+      <p class="intro">Номуудаа виртуал тавиур дээрээ эмхэлж, уншсан сэтгэгдлээрээ одтой үнэлгээ өгч, жилийн зорилтоо хянаад, тэмдэглэлийн дэвтэртээ эшлэл болон бодлоо бичээрэй.</p>
+      <div class="hero-actions">
+        <a class="primary-btn" href="#journal">▣ Тэмдэглэлийн дэвтэр нээх</a>
+        <a class="secondary-btn" href="#library">▤ Тавиур харах</a>
+      </div>
+      <img class="reading-image" src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=85" alt="Дулаан уур амьсгалтай номын сан">
+      <div class="stats">
+        <div><span class="eyebrow">УНШСАН НОМ</span><strong id="readCount">0</strong><small>/ <span id="goalSmall">24</span> зорилт</small></div>
+        <div><span class="eyebrow">УНШСАН ХУУДАС</span><strong id="pageCount">0</strong></div>
+        <div><span class="eyebrow">ДУНДАЖ ҮНЭЛГЭЭ</span><strong id="averageRating">—</strong><small>★</small></div>
+        <div><span class="eyebrow">ТЭМДЭГЛЭЛ БА ЭШЛЭЛ</span><strong id="noteCount">0</strong><small> бичвэр</small></div>
+      </div>
+    </section>
+
+    <section class="section" id="library">
+      <p class="eyebrow">01. ХУВИЙН НОМЫН САН</p>
+      <h2>Виртуал номын тавиур</h2>
+      <div class="library-tools">
+        <input id="searchInput" type="search" placeholder="⌕  Ном, зохиолч хайх...">
+        <div class="filter-row" id="filters">
+          <button class="filter active" data-filter="all">Бүгд</button>
+          <button class="filter" data-filter="finished">Дууссан</button>
+          <button class="filter" data-filter="reading">Уншиж буй</button>
+          <button class="filter" data-filter="want">Унших</button>
+        </div>
+      </div>
+      <div class="book-grid" id="bookGrid"></div>
+      <p class="empty-message" id="emptyMessage">Одоогоор ном алга байна. “Ном нэмэх” товчоор анхны номоо нэмээрэй.</p>
+    </section>
+
+    <section class="section" id="journal">
+      <p class="eyebrow">02. УНШЛАГЫН ТЭМДЭГЛЭЛ</p>
+      <h2>Номын тэмдэглэлийн дэвтэр</h2>
+      <p class="intro compact">Тавиураас номоо сонгоод одтой үнэлгээ өгөх, дуртай эшлэлээ бичих, уншилтын сэтгэгдэл болон эргэцүүллээ тэмдэглэх боломжтой.</p>
+      <div class="journal-card">
+        <label for="journalBook">Ном сонгох</label>
+        <select id="journalBook"><option value="">Ном сонгоно уу</option></select>
+        <label for="journalTitle">Гарчиг</label>
+        <input id="journalTitle" placeholder="Жишээ нь: 4-р бүлгийн тухай">
+        <label for="journalMood">Сэтгэл хөдлөл (заавал биш)</label>
+        <input id="journalMood" placeholder="Жишээ нь: Гайхшрал, баяр баясгалан">
+        <label for="journalText">Тэмдэглэл</label>
+        <textarea id="journalText" rows="5" placeholder="Уншиж байх явцад төрсөн бодол, асуулт, дүрүүдийн талаар эргэцүүллээ бичээрэй..."></textarea>
+        <button class="primary-btn" id="saveNote">Тэмдэглэл хадгалах</button>
+      </div>
+      <div id="notesList" class="notes-list"></div>
+    </section>
+
+    <section class="section goals-section" id="goals">
+      <p class="eyebrow">03. ЗОРИЛГО БА САР БҮРИЙН УНШЛАГА</p>
+      <h2>Зорилго ба сар бүрийн уншлага</h2>
+      <div class="goal-card">
+        <div class="goal-heading">
+          <div><span class="eyebrow">2026 ОНЫ ЗОРИЛТ</span><h3>Жилийн уншилтын зорилго</h3></div>
+          <button class="secondary-btn" id="editGoal">✎ Зорилт засах</button>
+        </div>
+        <div class="progress-line">
+          <div><span>Уншиж дуусгасан ном</span><b id="goalProgressText">0 / 24 ном (0%)</b></div>
+          <div class="progress"><span id="bookProgress"></span></div>
+          <p id="goalHint">Эхний номоо нэмээд уншлагын зорилгоо эхлүүлээрэй.</p>
+        </div>
+        <div class="progress-line">
+          <div><span>Нийт уншсан хуудас</span><b id="pageProgressText">0 хуудас</b></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="exchange">
+      <p class="eyebrow">04. ҮНЭЛГЭЭ БА СОЛИЛЦОО</p>
+      <h2>Оноо өгч, ном солилцох</h2>
+      <p class="intro compact">Уншсан номдоо од дарж оноо өг. Солилцоход бэлэн номоо тавиур дээрээс тэмдэглээд, жагсаалтаа найзууддаа илгээ.</p>
+      <div class="exchange-grid">
+        <div><h3>Миний шилдэг үнэлгээ</h3><div id="topList" class="mini-list"></div></div>
+        <div><h3>Солилцоход бэлэн</h3>
+          <input id="contactInput" placeholder="Холбоо барих (утас, Facebook, имэйл)">
+          <div id="swapList" class="mini-list"></div>
+          <button class="primary-btn" id="shareSwap">Жагсаалт хуулах</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Номын өргөө · Уншсан хуудас бүр нэгэн шинэ ертөнц</footer>
+
+  <dialog id="bookDialog">
+    <form method="dialog" id="bookForm">
+      <div class="dialog-heading"><h2 id="dialogTitle">Шинэ ном нэмэх</h2><button class="close-btn" value="cancel" aria-label="Хаах">×</button></div>
+      <input type="hidden" id="editBookId">
+      <label for="bookTitle">Номын нэр *</label><input id="bookTitle" required placeholder="Номын нэр">
+      <label for="bookAuthor">Зохиолч</label><input id="bookAuthor" placeholder="Зохиолчийн нэр">
+      <label for="bookCategory">Төрөл</label><input id="bookCategory" placeholder="Жишээ нь: Монгол уран зохиол">
+      <label for="bookSummary">Юуны тухай ном вэ?</label><textarea id="bookSummary" rows="3" placeholder="Номд юу гардаг, гол сэдэв, санаа..."></textarea>
+      <label for="bookCover">Номын зураг (хавтас)</label><input id="bookCover" type="file" accept="image/*"><small id="coverHint" class="hint"></small>
+      <label for="bookPages">Хуудасны тоо</label><input id="bookPages" type="number" min="0" placeholder="0">
+      <label for="bookStatus">Төлөв</label>
+      <select id="bookStatus"><option value="want">Унших</option><option value="reading">Уншиж буй</option><option value="finished">Уншиж дууссан</option></select>
+      <label for="bookRating">Үнэлгээ (1–5)</label><select id="bookRating"><option value="0">Үнэлээгүй</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      <label for="bookReview">Миний сэтгэгдэл</label><textarea id="bookReview" rows="3" placeholder="Яагаад ийм оноо өгсөн бэ?"></textarea>
+      <label class="check"><input type="checkbox" id="bookSwap"> Энэ номоо солилцоход бэлэн</label>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelBook">Болих</button><button type="submit" class="primary-btn">Хадгалах</button></div>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
